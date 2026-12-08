@@ -9,17 +9,6 @@ jobs:
       - uses: actions/checkout@v4
       - name: Giải nén project
         run: unzip -o champcalc.zip
-      - name: Tải dữ liệu Champions
-        run: |
-          mkdir -p app/src/main/assets/data
-          SHA=$(curl -fsSL https://api.github.com/repos/otterlyclueless/pokemon-champions-data/commits/main | jq -r .sha || true)
-          if [ -z "$SHA" ] || [ "$SHA" = "null" ]; then SHA=main; fi
-          echo "$SHA" > app/src/main/assets/data/VERSION
-          for f in pokemon/roster.json pokemon/base-stats.json moves/moves.json; do
-            out="app/src/main/assets/data/$(basename $f)"
-            curl -fsSL "https://raw.githubusercontent.com/otterlyclueless/pokemon-champions-data/$SHA/$f" -o "$out" \
-              || curl -fsSL "https://raw.githubusercontent.com/pokemon-champions-data/pokemon-champions-data/main/$f" -o "$out"
-          done
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
